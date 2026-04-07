@@ -1,0 +1,70 @@
+{% extends 'base.html' %}
+{% block title %}Students{% endblock %}
+{% block page_title %}Students{% endblock %}
+
+{% block content %}
+<div class="card">
+  <div class="card-header bg-white border-0 pt-3 d-flex align-items-center justify-content-between">
+    <h6 class="fw-semibold text-primary mb-0"><i class="bi bi-people-fill me-2"></i>All Students</h6>
+    <a href="{{ url_for('students.add') }}" class="btn btn-primary btn-sm">
+      <i class="bi bi-plus-lg me-1"></i>Add Student
+    </a>
+  </div>
+  <div class="card-body border-bottom pb-3">
+    <form method="GET" class="d-flex gap-2" style="max-width:400px;">
+      <input type="text" name="q" value="{{ q }}" class="form-control form-control-sm"
+             placeholder="Search by name or roll number...">
+      <button class="btn btn-outline-primary btn-sm px-3"><i class="bi bi-search"></i></button>
+      {% if q %}<a href="{{ url_for('students.index') }}" class="btn btn-outline-secondary btn-sm">Clear</a>{% endif %}
+    </form>
+  </div>
+  <div class="card-body p-0">
+    {% if students %}
+    <table class="table table-hover mb-0">
+      <thead><tr>
+        <th>#</th><th>Roll No</th><th>Name</th><th>Class</th><th>Section</th><th>Contact</th><th>Actions</th>
+      </tr></thead>
+      <tbody>
+        {% for s in students %}
+        <tr>
+          <td class="text-muted small">{{ loop.index }}</td>
+          <td><span class="badge bg-primary bg-opacity-10 text-primary fw-semibold">{{ s.roll_number }}</span></td>
+          <td class="fw-semibold">{{ s.name }}</td>
+          <td>{{ s.class_name }}</td>
+          <td>{{ s.section or '—' }}</td>
+          <td class="text-muted small">{{ s.contact or '—' }}</td>
+          <td>
+            <div class="d-flex gap-1 flex-wrap">
+              <a href="{{ url_for('marks.enter', student_id=s.id) }}"
+                 class="btn btn-sm btn-outline-primary py-0 px-2" title="Enter Marks">
+                <i class="bi bi-pencil-fill"></i>
+              </a>
+              <a href="{{ url_for('results.view', student_id=s.id) }}"
+                 class="btn btn-sm btn-outline-success py-0 px-2" title="View Result">
+                <i class="bi bi-bar-chart-fill"></i>
+              </a>
+              <a href="{{ url_for('students.edit', student_id=s.id) }}"
+                 class="btn btn-sm btn-outline-secondary py-0 px-2" title="Edit">
+                <i class="bi bi-gear-fill"></i>
+              </a>
+              <form method="POST" action="{{ url_for('students.delete', student_id=s.id) }}"
+                    onsubmit="return confirm('Delete {{ s.name }}?');" class="d-inline">
+                <button class="btn btn-sm btn-outline-danger py-0 px-2" title="Delete">
+                  <i class="bi bi-trash-fill"></i>
+                </button>
+              </form>
+            </div>
+          </td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+    {% else %}
+    <div class="text-center text-muted py-5">
+      <i class="bi bi-search" style="font-size:2.5rem;opacity:.3;"></i>
+      <p class="mt-2">{% if q %}No students match "{{ q }}".{% else %}No students added yet.{% endif %}</p>
+    </div>
+    {% endif %}
+  </div>
+</div>
+{% endblock %}

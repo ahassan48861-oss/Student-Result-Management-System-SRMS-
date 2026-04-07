@@ -1,0 +1,84 @@
+{% extends 'base.html' %}
+{% block title %}Dashboard{% endblock %}
+{% block page_title %}Dashboard{% endblock %}
+
+{% block content %}
+<!-- Stat Cards -->
+<div class="row g-3 mb-4">
+  {% set stats = [
+    ('Total Students',  total_students, 'bi-people-fill',      '#EBF3FB','#1E5FA3'),
+    ('Total Subjects',  total_subjects, 'bi-book-fill',        '#FFF7ED','#ea580c'),
+    ('Results Entered', total_results,  'bi-clipboard2-check-fill','#F0FDF4','#16a34a'),
+    ('Pass Rate',       pass_rate|string + '%', 'bi-graph-up-arrow','#FFF1F2','#be123c'),
+  ] %}
+  {% for label, val, icon, bg, color in stats %}
+  <div class="col-6 col-lg-3">
+    <div class="card stat-card p-3">
+      <div class="d-flex align-items-center gap-3">
+        <div class="icon-box" style="background:{{bg}};">
+          <i class="bi {{icon}}" style="color:{{color}};"></i>
+        </div>
+        <div>
+          <div class="fw-bold fs-4 lh-1">{{ val }}</div>
+          <div class="text-muted small mt-1">{{ label }}</div>
+        </div>
+      </div>
+    </div>
+  </div>
+  {% endfor %}
+</div>
+
+<!-- Quick Actions -->
+<div class="row g-3 mb-4">
+  <div class="col-12">
+    <div class="card p-3">
+      <h6 class="fw-semibold mb-3 text-primary"><i class="bi bi-lightning-fill me-2"></i>Quick Actions</h6>
+      <div class="d-flex flex-wrap gap-2">
+        <a href="{{ url_for('students.add') }}"  class="btn btn-primary btn-sm"><i class="bi bi-person-plus me-1"></i>Add Student</a>
+        <a href="{{ url_for('subjects.add') }}"  class="btn btn-outline-primary btn-sm"><i class="bi bi-plus-circle me-1"></i>Add Subject</a>
+        <a href="{{ url_for('students.index') }}" class="btn btn-outline-secondary btn-sm"><i class="bi bi-search me-1"></i>Search Students</a>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Recent Students -->
+<div class="card">
+  <div class="card-header bg-white border-0 pt-3 pb-0">
+    <h6 class="fw-semibold text-primary mb-0"><i class="bi bi-clock-history me-2"></i>Recently Added Students</h6>
+  </div>
+  <div class="card-body p-0">
+    {% if recent_students %}
+    <table class="table table-hover mb-0">
+      <thead><tr>
+        <th>Roll No</th><th>Name</th><th>Class</th><th>Section</th><th>Actions</th>
+      </tr></thead>
+      <tbody>
+        {% for s in recent_students %}
+        <tr>
+          <td><span class="badge bg-primary bg-opacity-10 text-primary">{{ s.roll_number }}</span></td>
+          <td class="fw-semibold">{{ s.name }}</td>
+          <td>{{ s.class_name }}</td>
+          <td>{{ s.section or '—' }}</td>
+          <td>
+            <a href="{{ url_for('marks.enter', student_id=s.id) }}" class="btn btn-xs btn-outline-primary btn-sm py-0 px-2">
+              <i class="bi bi-pencil-fill"></i> Enter Marks
+            </a>
+            <a href="{{ url_for('results.view', student_id=s.id) }}" class="btn btn-xs btn-outline-success btn-sm py-0 px-2">
+              <i class="bi bi-eye-fill"></i> Result
+            </a>
+          </td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+    {% else %}
+    <div class="text-center text-muted py-5">
+      <i class="bi bi-people" style="font-size:2.5rem;opacity:.3;"></i>
+      <p class="mt-2 mb-3">No students yet.</p>
+      <a href="{{ url_for('students.add') }}" class="btn btn-primary btn-sm">Add First Student</a>
+    </div>
+    {% endif %}
+  </div>
+</div>
+{% endblock %}

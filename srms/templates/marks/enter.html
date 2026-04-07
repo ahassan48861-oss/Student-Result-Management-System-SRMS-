@@ -1,0 +1,91 @@
+{% extends 'base.html' %}
+{% block title %}Enter Marks{% endblock %}
+{% block page_title %}Enter Marks{% endblock %}
+
+{% block content %}
+<!-- Student info card -->
+<div class="card mb-4 border-0" style="background:linear-gradient(135deg,#1E5FA3,#2E75B6);color:#fff;border-radius:14px;">
+  <div class="card-body p-4">
+    <div class="row align-items-center">
+      <div class="col">
+        <h5 class="mb-1 fw-bold">{{ student.name }}</h5>
+        <div class="d-flex gap-3 opacity-75 small">
+          <span><i class="bi bi-hash me-1"></i>{{ student.roll_number }}</span>
+          <span><i class="bi bi-mortarboard me-1"></i>{{ student.class_name }}</span>
+          {% if student.section %}<span><i class="bi bi-collection me-1"></i>Section {{ student.section }}</span>{% endif %}
+        </div>
+      </div>
+      <div class="col-auto">
+        <a href="{{ url_for('students.index') }}" class="btn btn-light btn-sm opacity-75">
+          <i class="bi bi-arrow-left me-1"></i>Back
+        </a>
+      </div>
+    </div>
+  </div>
+</div>
+
+{% if subjects %}
+<form method="POST">
+  <div class="card">
+    <div class="card-header bg-white border-0 pt-3">
+      <h6 class="fw-semibold text-primary mb-0">
+        <i class="bi bi-pencil-square me-2"></i>Enter Subject Marks
+      </h6>
+      <p class="text-muted small mb-0 mt-1">Enter marks for each subject. Leave blank to skip.</p>
+    </div>
+    <div class="card-body p-0">
+      <table class="table table-hover mb-0">
+        <thead><tr>
+          <th>#</th><th>Subject</th><th>Total Marks</th><th>Pass Marks</th>
+          <th style="width:160px;">Marks Obtained</th><th>Previous Grade</th>
+        </tr></thead>
+        <tbody>
+          {% for sub in subjects %}
+          {% set prev = existing.get(sub.id) %}
+          <tr>
+            <td class="text-muted small">{{ loop.index }}</td>
+            <td class="fw-semibold">{{ sub.name }}</td>
+            <td>{{ sub.total_marks }}</td>
+            <td>{{ sub.pass_marks }}</td>
+            <td>
+              <input type="number" name="marks_{{ sub.id }}" class="form-control form-control-sm"
+                     min="0" max="{{ sub.total_marks }}"
+                     value="{{ prev.marks_obtained if prev else '' }}"
+                     placeholder="0–{{ sub.total_marks }}">
+            </td>
+            <td>
+              {% if prev %}
+                {% set gc = {'A+':'grade-ap','A':'grade-a','B':'grade-b','C':'grade-c','D':'grade-d','F':'grade-f'} %}
+                <span class="{{ gc.get(prev.grade,'') }}">{{ prev.grade }}</span>
+                <span class="ms-1 {% if prev.status=='Pass' %}badge-pass{% else %}badge-fail{% endif %}">
+                  {{ prev.status }}
+                </span>
+              {% else %}
+                <span class="text-muted small">—</span>
+              {% endif %}
+            </td>
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+    <div class="card-footer bg-white border-0 pb-3 pt-0">
+      <div class="d-flex gap-2 mt-3">
+        <button type="submit" class="btn btn-primary">
+          <i class="bi bi-check-circle-fill me-1"></i>Save All Marks
+        </button>
+        <a href="{{ url_for('results.view', student_id=student.id) }}" class="btn btn-outline-success">
+          <i class="bi bi-eye-fill me-1"></i>View Result
+        </a>
+        <a href="{{ url_for('students.index') }}" class="btn btn-outline-secondary">Cancel</a>
+      </div>
+    </div>
+  </div>
+</form>
+{% else %}
+<div class="alert alert-warning">
+  <i class="bi bi-exclamation-triangle-fill me-2"></i>
+  No subjects found. <a href="{{ url_for('subjects.add') }}">Add subjects</a> first before entering marks.
+</div>
+{% endif %}
+{% endblock %}

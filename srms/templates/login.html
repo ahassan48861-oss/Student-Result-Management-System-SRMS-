@@ -1,0 +1,90 @@
+{% extends 'base.html' %}
+{% block title %}Welcome{% endblock %}
+
+{% block auth_content %}
+<div class="min-vh-100 d-flex align-items-center justify-content-center"
+     style="background:linear-gradient(135deg,#1E5FA3 0%,#2E75B6 60%,#1a4f8a 100%);padding:1.5rem;">
+
+  <div style="width:100%;max-width:460px;">
+
+    <!-- Brand -->
+    <div class="text-center mb-4">
+      <div class="d-inline-flex align-items-center justify-content-center rounded-circle mb-3"
+           style="width:72px;height:72px;background:rgba(255,255,255,.15);border:2px solid rgba(255,255,255,.3);">
+        <i class="bi bi-mortarboard-fill" style="font-size:2rem;color:#fff;"></i>
+      </div>
+      <h3 class="fw-bold text-white mb-1">FYP Hub SRMS</h3>
+      <p style="color:rgba(255,255,255,.65);font-size:.88rem;">Student Result Management System</p>
+    </div>
+
+    <!-- ── STUDENT BUTTON (big, top) -->
+    <a href="{{ url_for('public.index') }}"
+       class="d-flex align-items-center gap-3 text-decoration-none mb-3 p-3"
+       style="background:rgba(255,255,255,.12);border:2px solid rgba(255,255,255,.3);
+              border-radius:14px;transition:.2s;"
+       onmouseover="this.style.background='rgba(255,255,255,.2)'"
+       onmouseout="this.style.background='rgba(255,255,255,.12)'">
+      <div style="width:48px;height:48px;background:rgba(255,255,255,.15);border-radius:12px;
+                  display:flex;align-items:center;justify-content:center;flex-shrink:0;">
+        <i class="bi bi-search" style="font-size:1.4rem;color:#fff;"></i>
+      </div>
+      <div>
+        <div style="color:#fff;font-weight:700;font-size:1rem;">Check My Result</div>
+        <div style="color:rgba(255,255,255,.65);font-size:.8rem;">Students — enter your roll number</div>
+      </div>
+      <i class="bi bi-arrow-right-circle-fill ms-auto" style="color:rgba(255,255,255,.5);font-size:1.3rem;"></i>
+    </a>
+
+    <!-- Divider -->
+    <div class="d-flex align-items-center gap-2 mb-3">
+      <div style="flex:1;height:1px;background:rgba(255,255,255,.2);"></div>
+      <span style="color:rgba(255,255,255,.45);font-size:.78rem;font-weight:500;">OR</span>
+      <div style="flex:1;height:1px;background:rgba(255,255,255,.2);"></div>
+    </div>
+
+    <!-- ── ADMIN LOGIN CARD -->
+    <div class="p-4" style="background:#fff;border-radius:14px;box-shadow:0 8px 32px rgba(0,0,0,.2);">
+      <div class="d-flex align-items-center gap-2 mb-3">
+        <i class="bi bi-shield-lock-fill text-primary"></i>
+        <span class="fw-bold text-primary" style="font-size:.95rem;">Admin Login</span>
+      </div>
+
+      {% with messages = get_flashed_messages(with_categories=true) %}
+        {% for cat, msg in messages %}
+          <div class="alert alert-{{ cat }} py-2 small mb-3">{{ msg }}</div>
+        {% endfor %}
+      {% endwith %}
+
+      <form method="POST">
+        <div class="mb-3">
+          <label class="form-label fw-semibold small text-secondary">Username</label>
+          <div class="input-group">
+            <span class="input-group-text bg-light border-end-0">
+              <i class="bi bi-person-fill text-muted"></i>
+            </span>
+            <input type="text" name="username" class="form-control border-start-0 ps-0"
+                   placeholder="Enter username" required autofocus>
+          </div>
+        </div>
+        <div class="mb-3">
+          <label class="form-label fw-semibold small text-secondary">Password</label>
+          <div class="input-group">
+            <span class="input-group-text bg-light border-end-0">
+              <i class="bi bi-lock-fill text-muted"></i>
+            </span>
+            <input type="password" name="password" class="form-control border-start-0 ps-0"
+                   placeholder="Enter password" required>
+          </div>
+        </div>
+        <button type="submit" class="btn btn-primary w-100 fw-semibold py-2">
+          <i class="bi bi-box-arrow-in-right me-2"></i>Login as Admin
+        </button>
+      </form>
+      <p class="text-center text-muted small mt-2 mb-0" style="font-size:.72rem;">
+        Default credentials: admin / admin123
+      </p>
+    </div>
+
+  </div>
+</div>
+{% endblock %}
